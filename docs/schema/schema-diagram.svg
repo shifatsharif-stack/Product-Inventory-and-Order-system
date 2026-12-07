@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="760" viewBox="0 0 1560 760" xmlns:c2pa="http://c2pa.org/manifest"><rect width="1560" height="760" fill="#fff"/><text x="40" y="36" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#222" text-anchor="start">Product Inventory, Order &amp; Payment Management System - Database Schema</text>
+<polyline points="340,153.0 390,153.0 390,123.0 440,123.0" fill="none" stroke="#555" stroke-width="1.6"/>
+<text x="346" y="147.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#c00" text-anchor="start">*</text>
+<text x="426" y="117.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#c00" text-anchor="start">1</text>
+<polyline points="440,483.0 415,483.0 415,123.0 440,123.0" fill="none" stroke="#555" stroke-width="1.6"/>
+<text x="426" y="477.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#c00" text-anchor="start">*</text>
+<text x="426" y="117.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#c00" text-anchor="start">1</text>
+<polyline points="740,153.0 790,153.0 790,123.0 840,123.0" fill="none" stroke="#555" stroke-width="1.6"/>
+<text x="746" y="147.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#c00" text-anchor="start">*</text>
+<text x="826" y="117.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#c00" text-anchor="start">1</text>
+<polyline points="740,513.0 790,513.0 790,453.0 840,453.0" fill="none" stroke="#555" stroke-width="1.6"/>
+<text x="746" y="507.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#c00" text-anchor="start">*</text>
+<text x="826" y="447.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#c00" text-anchor="start">1</text>
+<polyline points="1140,483.0 1190,483.0 1190,453.0 1240,453.0" fill="none" stroke="#555" stroke-width="1.6"/>
+<text x="1146" y="477.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#c00" text-anchor="start">*</text>
+<text x="1226" y="447.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#c00" text-anchor="start">1</text>
+<rect x="40" y="70" width="300" height="278" rx="6" fill="#fff" stroke="#1f6feb" stroke-width="1.5"/>
+<path d="M40,108 v-32 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v32 z" fill="#1f6feb"/>
+<text x="54" y="95.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="start">payments</text>
+<text x="54" y="128" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111" text-anchor="start">id</text>
+<text x="292" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="330" y="128" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">PK</text>
+<rect x="41" y="138" width="298" height="30" fill="#f4f7fb"/>
+<text x="54" y="158" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">order_id</text>
+<text x="292" y="158" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="330" y="158" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">FK</text>
+<text x="54" y="188" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">tran_id</text>
+<text x="292" y="188" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(100)</text>
+<text x="330" y="188" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#888" text-anchor="end">UQ</text>
+<rect x="41" y="198" width="298" height="30" fill="#f4f7fb"/>
+<text x="54" y="218" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">val_id</text>
+<text x="326" y="218" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(100)</text>
+<text x="54" y="248" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">amount</text>
+<text x="326" y="248" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">decimal(10,2)</text>
+<rect x="41" y="258" width="298" height="30" fill="#f4f7fb"/>
+<text x="54" y="278" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">payment_method</text>
+<text x="326" y="278" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(50)</text>
+<text x="54" y="308" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">status</text>
+<text x="326" y="308" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">payment_status</text>
+<rect x="41" y="318" width="298" height="30" fill="#f4f7fb"/>
+<text x="54" y="338" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">created_at</text>
+<text x="326" y="338" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">timestamp</text>
+<rect x="440" y="70" width="300" height="248" rx="6" fill="#fff" stroke="#1f6feb" stroke-width="1.5"/>
+<path d="M440,108 v-32 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v32 z" fill="#1f6feb"/>
+<text x="454" y="95.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="start">orders</text>
+<text x="454" y="128" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111" text-anchor="start">id</text>
+<text x="692" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="730" y="128" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">PK</text>
+<rect x="441" y="138" width="298" height="30" fill="#f4f7fb"/>
+<text x="454" y="158" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">user_id</text>
+<text x="692" y="158" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="730" y="158" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">FK</text>
+<text x="454" y="188" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">total_amount</text>
+<text x="726" y="188" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">decimal(10,2)</text>
+<rect x="441" y="198" width="298" height="30" fill="#f4f7fb"/>
+<text x="454" y="218" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">payment_status</text>
+<text x="726" y="218" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">payment_status</text>
+<text x="454" y="248" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">fulfillment_status</text>
+<text x="726" y="248" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">fulfillment_status</text>
+<rect x="441" y="258" width="298" height="30" fill="#f4f7fb"/>
+<text x="454" y="278" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">shipping_address</text>
+<text x="726" y="278" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">text</text>
+<text x="454" y="308" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">created_at</text>
+<text x="726" y="308" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">timestamp</text>
+<rect x="840" y="70" width="300" height="278" rx="6" fill="#fff" stroke="#1f6feb" stroke-width="1.5"/>
+<path d="M840,108 v-32 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v32 z" fill="#1f6feb"/>
+<text x="854" y="95.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="start">users</text>
+<text x="854" y="128" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111" text-anchor="start">id</text>
+<text x="1092" y="128" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="1130" y="128" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">PK</text>
+<rect x="841" y="138" width="298" height="30" fill="#f4f7fb"/>
+<text x="854" y="158" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">full_name</text>
+<text x="1126" y="158" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(100)</text>
+<text x="854" y="188" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">email</text>
+<text x="1092" y="188" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(100)</text>
+<text x="1130" y="188" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#888" text-anchor="end">UQ</text>
+<rect x="841" y="198" width="298" height="30" fill="#f4f7fb"/>
+<text x="854" y="218" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">password</text>
+<text x="1126" y="218" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(255)</text>
+<text x="854" y="248" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">role</text>
+<text x="1126" y="248" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">user_role</text>
+<rect x="841" y="258" width="298" height="30" fill="#f4f7fb"/>
+<text x="854" y="278" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">phone</text>
+<text x="1126" y="278" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(20)</text>
+<text x="854" y="308" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">address</text>
+<text x="1126" y="308" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">text</text>
+<rect x="841" y="318" width="298" height="30" fill="#f4f7fb"/>
+<text x="854" y="338" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">created_at</text>
+<text x="1126" y="338" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">timestamp</text>
+<rect x="440" y="400" width="300" height="188" rx="6" fill="#fff" stroke="#1f6feb" stroke-width="1.5"/>
+<path d="M440,438 v-32 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v32 z" fill="#1f6feb"/>
+<text x="454" y="425.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="start">order_items</text>
+<text x="454" y="458" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111" text-anchor="start">id</text>
+<text x="692" y="458" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="730" y="458" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">PK</text>
+<rect x="441" y="468" width="298" height="30" fill="#f4f7fb"/>
+<text x="454" y="488" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">order_id</text>
+<text x="692" y="488" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="730" y="488" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">FK</text>
+<text x="454" y="518" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">product_id</text>
+<text x="692" y="518" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="730" y="518" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">FK</text>
+<rect x="441" y="528" width="298" height="30" fill="#f4f7fb"/>
+<text x="454" y="548" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">quantity</text>
+<text x="726" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="454" y="578" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">unit_price</text>
+<text x="726" y="578" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">decimal(10,2)</text>
+<rect x="840" y="400" width="300" height="308" rx="6" fill="#fff" stroke="#1f6feb" stroke-width="1.5"/>
+<path d="M840,438 v-32 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v32 z" fill="#1f6feb"/>
+<text x="854" y="425.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="start">products</text>
+<text x="854" y="458" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111" text-anchor="start">id</text>
+<text x="1092" y="458" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="1130" y="458" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">PK</text>
+<rect x="841" y="468" width="298" height="30" fill="#f4f7fb"/>
+<text x="854" y="488" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">supplier_id</text>
+<text x="1092" y="488" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="1130" y="488" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">FK</text>
+<text x="854" y="518" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">name</text>
+<text x="1126" y="518" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(150)</text>
+<rect x="841" y="528" width="298" height="30" fill="#f4f7fb"/>
+<text x="854" y="548" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">sku</text>
+<text x="1092" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(50)</text>
+<text x="1130" y="548" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#888" text-anchor="end">UQ</text>
+<text x="854" y="578" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">category</text>
+<text x="1126" y="578" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(50)</text>
+<rect x="841" y="588" width="298" height="30" fill="#f4f7fb"/>
+<text x="854" y="608" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">price</text>
+<text x="1126" y="608" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">decimal(10,2)</text>
+<text x="854" y="638" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">stock_quantity</text>
+<text x="1126" y="638" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<rect x="841" y="648" width="298" height="30" fill="#f4f7fb"/>
+<text x="854" y="668" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">min_stock_threshold</text>
+<text x="1126" y="668" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="854" y="698" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">created_at</text>
+<text x="1126" y="698" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">timestamp</text>
+<rect x="1240" y="400" width="300" height="188" rx="6" fill="#fff" stroke="#1f6feb" stroke-width="1.5"/>
+<path d="M1240,438 v-32 a6,6 0 0 1 6,-6 h288 a6,6 0 0 1 6,6 v32 z" fill="#1f6feb"/>
+<text x="1254" y="425.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="start">suppliers</text>
+<text x="1254" y="458" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#111" text-anchor="start">id</text>
+<text x="1492" y="458" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">int</text>
+<text x="1530" y="458" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1f6feb" text-anchor="end">PK</text>
+<rect x="1241" y="468" width="298" height="30" fill="#f4f7fb"/>
+<text x="1254" y="488" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">name</text>
+<text x="1526" y="488" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(100)</text>
+<text x="1254" y="518" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">contact_person</text>
+<text x="1526" y="518" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(100)</text>
+<rect x="1241" y="528" width="298" height="30" fill="#f4f7fb"/>
+<text x="1254" y="548" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">phone</text>
+<text x="1526" y="548" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(20)</text>
+<text x="1254" y="578" font-family="Arial, Helvetica, sans-serif" font-size="13"  fill="#111" text-anchor="start">email</text>
+<text x="1526" y="578" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#777" text-anchor="end">varchar(100)</text>
+<text x="40" y="740" font-family="Arial, Helvetica, sans-serif" font-size="12"  fill="#444" text-anchor="start">PK = Primary Key   FK = Foreign Key   UQ = Unique   1 = one   * = many</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxZDRiNmZmYi00OThkLTRiMTAtODJkYy05MDA4YTU1ZmM4YmUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaElQ2LoIfWDMHhDMOm8QtA0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiOGM2YTZjMy02ZmJkLTRkYzItYjczNS01Y2I0NDFjMjRmMDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoMw0rwlhsgfPbEXJM4SMHYwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggxA0fUGhO+dMlBXZ4NNZHUzpwA4S9WWtfjYsS1KDCS1WkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLWDJHNB/p3LvRHE4zK3Ub8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB2Iuc2xpKj9YsuJ+yA3DLbyF1biw0hxfutUU+nRRzl8ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUjNZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFkNGI2ZmZiLTQ5OGQtNGIxMC04MmRjLTkwMDhhNTVmYzhiZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjg3MjZhN2UyLTA1ZjQtNDNhOS1iNDYyLTdlZTk4YWM5ZDkzOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDEDR9QaE750yUFdng01kdTOnADhL1Za1+NixLUoMJLVaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbA9t4ikbBIZVFDZTHbaO0jMCNQTHrkXeqvSMxi3TzOOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggj2Y5TZmjcKstOyqB2YnnBPLzgVtBLljZVXWZ+iPUwmd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHpFlxLpInPbF4KsDH23XCh2FmcPyObuaPD9zLB9V3sU9Ji/uJZ2G11nd2LSFT1Qn8E28B0iZcIKdWEeX0jNemc=</c2pa:manifest></metadata></svg>
