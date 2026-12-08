@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Orders</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="nav" id="navbar"></div>
+<div class="container">
+  <div id="message"></div>
+  <h3>All Customer Orders</h3>
+  <table>
+    <thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Product</th><th>Qty</th><th>Total</th><th>Payment</th><th>Delivery</th></tr></thead>
+    <tbody id="orderTable"></tbody>
+  </table>
+</div>
+<script src="js/db.js"></script>
+<script>
+  if (requireLogin("admin")) {
+    renderNav();
+    const users = loadData("users");
+    const products = loadData("products");
+    const items = loadData("order_items");
+    let rows = "";
+
+    // Admin sees every order, newest first
+    loadData("orders").reverse().forEach(function (o) {
+      const item = items.find(function (i) { return i.order_id === o.id; });
+      const customer = users.find(function (u) { return u.id === o.user_id; });
+      const product = products.find(function (p) { return p.id === item.product_id; });
+      rows += '<tr><td>#' + o.id + '</td><td>' + escapeHtml(o.created_at) + '</td><td>' + (customer ? escapeHtml(customer.full_name) : "-") +
+              '</td><td>' + (product ? escapeHtml(product.name) : "(deleted)") + '</td><td>' + item.quantity + '</td><td>Tk ' + o.total_amount +
+              '</td><td><span class="badge">' + escapeHtml(o.payment_status) + '</span></td><td><span class="badge">' + escapeHtml(o.fulfillment_status) + '</span></td></tr>';
+    });
+    document.getElementById("orderTable").innerHTML = rows || '<tr><td colspan="8">No orders placed yet.</td></tr>';
+  }
+</script>
+</body></html>

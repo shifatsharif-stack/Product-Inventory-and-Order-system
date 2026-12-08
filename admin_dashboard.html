@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="nav" id="navbar"></div>
+<div class="container">
+  <div id="message"></div>
+  <div id="lowStockAlert"></div>
+
+  <div class="row">
+    <!-- LEFT: product table + supplier list -->
+    <div class="main">
+      <div class="box">
+        <h3>Product List</h3>
+        <table>
+          <thead><tr><th>SKU</th><th>Name</th><th>Category</th><th>Supplier</th><th>Price</th><th>Stock</th><th>Min</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="productTable"></tbody>
+        </table>
+      </div>
+      <div class="box">
+        <h3>Supplier List</h3>
+        <table>
+          <thead><tr><th>Name</th><th>Contact Person</th><th>Phone</th><th>Email</th></tr></thead>
+          <tbody id="supplierTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RIGHT: add / edit product form -->
+    <div class="side box">
+      <h3 id="formTitle">Add Product</h3>
+      <form id="productForm">
+        <input type="hidden" id="editId">
+        <label>Name</label><input type="text" id="name" required>
+        <label>SKU</label><input type="text" id="sku" placeholder="SKU-XXX" required>
+        <label>Category</label><input type="text" id="category">
+        <label>Supplier</label><select id="supplier_id" required></select>
+        <label>Price</label><input type="number" id="price" min="0" step="0.01" required>
+        <label>Stock Quantity</label><input type="number" id="stock_quantity" min="0" required>
+        <label>Min Stock Threshold</label><input type="number" id="min_stock_threshold" min="0" value="5" required>
+        <button type="submit" id="saveBtn">Save</button>
+        <button type="button" onclick="resetForm()">Cancel</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/db.js"></script>
+<script>
+  // Only admins can open this page
+  if (requireLogin("admin")) {
+    renderNav();
+    showProducts();
+  }
+
+  // ---------- READ: show products, suppliers and the low-stock alert ----------
+  function showProducts() {
+    const products = loadData("products");
+    const suppliers = loadData("suppliers");
+
+    // Fill the supplier dropdown and the supplier table
+    let options = "";
+    let supplierRows = "";
+    suppliers.forEach(function (s) {
+      options += '<option value="' + s.id + '">' + escapeHtml(s.name) + '</option>';
+      supplierRows += '<tr><td>' + escapeHtml(s.name) + '</td><td>' + escapeHtml(s.contact_person) + '</td><td>' +
+                      escapeHtml(s.phone) + '</td><td>' + escapeHtml(s.email) + '</td></tr>';
+    });
+    const selected = document.getElementById("supplier_id").value;
+    document.getElementById("supplier_id").innerHTML = options;
+    if (selected) document.getElementById("supplier_id").value = selected;
+    document.getElementById("supplierTable").innerHTML = supplierRows;
+
+    // LOW-STOCK ALERT: a product is "low" when stock_quantity <= min_stock_threshold
+    let rows = "";
+    const lowNames = [];
+    products.forEach(function (p) {
+      const supplier = suppliers.find(function (s) { return s.id === p.supplier_id; });
+      const isLow = p.stock_quantity <= p.min_stock_threshold;
+      if (isLow) lowNames.push(p.name + " (" + p.stock_quantity + " left)");
+
+      rows += '<tr><td>' + escapeHtml(p.sku) + '</td><td>' + escapeHtml(p.name) + '</td><td>' + escapeHtml(p.category) +
+              '</td><td>' + (supplier ? escapeHtml(supplier.name) : "-") + '</td><td>' + p.price + '</td><td>' + p.stock_quantity +
+              '</td><td>' + p.min_stock_threshold + '</td><td>' +
+              (isLow ? '<span class="badge low">Low Stock</span>' : '<span class="badge">OK</span>') + '</td>' +
+              '<td><button class="small" onclick="editProduct(' + p.id + ')">Edit</button>' +
+              '<button class="small" onclick="deleteProduct(' + p.id + ')">Delete</button></td></tr>';
+    });
+    document.getElementById("productTable").innerHTML = rows;
+
+    // Show the alert box only when at least one product is low
+    document.getElementById("lowStockAlert").innerHTML = lowNames.length > 0
+      ? '<div class="alert">&#9888; LOW-STOCK ALERT: ' + lowNames.length + ' product(s) need restocking - ' + escapeHtml(lowNames.join(", ")) + '</div>'
+      : "";
+  }
+
+  // ---------- CREATE + UPDATE (same form) ----------
+  document.getElementById("productForm").onsubmit = function (e) {
+    e.preventDefault();
+    const products = loadData("products");
+    const editId = document.getElementById("editId").value;       // empty = adding a new product
+
+    const data = {
+      supplier_id: Number(document.getElementById("supplier_id").value),
+      name: document.getElementById("name").value.trim(),
+      sku: document.getElementById("sku").value.trim(),
+      category: document.getElementById("category").value.trim(),
+      price: Number(document.getElementById("price").value),
+      stock_quantity: Number(document.getElementById("stock_quantity").value),
+      min_stock_threshold: Number(document.getElementById("min_stock_threshold").value)
+    };
+
+    // SKU must be unique (ignore the product we are editing)
+    const duplicate = products.some(function (p) { return p.sku === data.sku && String(p.id) !== editId; });
+    if (duplicate) { showMessage("This SKU already exists.", "error"); return; }
+
+    if (editId) {
+      // UPDATE: find the product and replace its values
+      const product = products.find(function (p) { return String(p.id) === editId; });
+      Object.assign(product, data);
+      showMessage("Product updated.", "success");
+    } else {
+      // CREATE: add a new product with a new id
+      data.id = nextId(products);
+      products.push(data);
+      showMessage("Product added.", "success");
+    }
+    saveData("products", products);
+    resetForm();
+    showProducts();
+  };
+
+  // Fill the form with the product's values so the admin can edit it
+  function editProduct(id) {
+    const p = loadData("products").find(function (x) { return x.id === id; });
+    document.getElementById("editId").value = p.id;
+    document.getElementById("name").value = p.name;
+    document.getElementById("sku").value = p.sku;
+    document.getElementById("category").value = p.category;
+    document.getElementById("supplier_id").value = p.supplier_id;
+    document.getElementById("price").value = p.price;
+    document.getElementById("stock_quantity").value = p.stock_quantity;
+    document.getElementById("min_stock_threshold").value = p.min_stock_threshold;
+    document.getElementById("formTitle").innerText = "Edit Product";
+    document.getElementById("saveBtn").innerText = "Update";
+    window.scrollTo(0, 0);
+  }
+
+  function resetForm() {
+    document.getElementById("productForm").reset();
+    document.getElementById("editId").value = "";
+    document.getElementById("formTitle").innerText = "Add Product";
+    document.getElementById("saveBtn").innerText = "Save";
+  }
+
+  // ---------- DELETE ----------
+  function deleteProduct(id) {
+    const items = loadData("order_items");
+    if (items.some(function (i) { return i.product_id === id; })) {      // already ordered -> keep order history safe
+      showMessage("Cannot delete: this product is already in customer orders.", "error");
+      return;
+    }
+    if (!confirm("Are you sure you want to delete this product?")) return;
+    const products = loadData("products").filter(function (p) { return p.id !== id; });
+    saveData("products", products);
+    showMessage("Product deleted.", "success");
+    showProducts();
+  }
+</script>
+</body></html>
