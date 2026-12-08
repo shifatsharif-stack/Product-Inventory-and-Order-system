@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="nav" id="navbar"></div>
+<div class="container">
+  <div id="message"></div>
+  <h3>Product Catalog</h3>
+  <div class="search-row">
+    <input type="text" id="search" placeholder="Search by name or category..." oninput="showProducts()">
+  </div>
+  <div class="grid" id="productGrid"></div>
+</div>
+
+<script src="js/db.js"></script>
+<script>
+  // Only customers can open this page
+  if (requireLogin("customer")) {
+    renderNav();
+    showProducts();
+  }
+
+  // ---------- Browse products ----------
+  function showProducts() {
+    const search = document.getElementById("search").value.trim().toLowerCase();
+    const suppliers = loadData("suppliers");
+    let html = "";
+
+    loadData("products").forEach(function (p) {
+      // simple search filter
+      if (search && (p.name + " " + p.category).toLowerCase().indexOf(search) === -1) return;
+
+      const supplier = suppliers.find(function (s) { return s.id === p.supplier_id; });
+      let badge = '<span class="badge">In Stock</span>';
+      if (p.stock_quantity === 0) badge = '<span class="badge low">Out of Stock</span>';
+      else if (p.stock_quantity <= p.min_stock_threshold) badge = '<span class="badge low">Low Stock - only ' + p.stock_quantity + ' left</span>';
+
+      html += '<div class="card"><div class="img">[ Image ]</div>' +
+              '<b>' + escapeHtml(p.name) + '</b><br>' +
+              '<span class="small-text">' + escapeHtml(p.sku) + ' &middot; ' + escapeHtml(p.category) + '<br>Supplier: ' + (supplier ? escapeHtml(supplier.name) : "-") + '</span><br>' +
+              'Tk ' + p.price + '<br>' + badge + '<br>';
+
+      if (p.stock_quantity > 0) {
+        html += '<label>Quantity</label><input type="number" id="qty-' + p.id + '" value="1" min="1" max="' + p.stock_quantity + '">' +
+                '<br><button class="small" onclick="placeOrder(' + p.id + ')">Place Order</button>';
+      } else {
+        html += '<br><button class="small" disabled>Unavailable</button>';
+      }
+      html += '</div>';
+    });
+    document.getElementById("productGrid").innerHTML = html || "<p>No products found.</p>";
+  }
+
+  // ---------- PLACE ORDER + AUTOMATIC STOCK DEDUCTION ----------
+  //  1) read the quantity   2) check enough stock   3) save the order
+  //  4) subtract the quantity from the product's stock
+  function placeOrder(productId) {
+    const user = getCurrentUser();
+    const quantity = Number(document.getElementById("qty-" + productId).value);
+
+    const products = loadData("products");
+    const product = products.find(function (p) { return p.id === productId; });
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      showMessage("Quantity must be at least 1.", "error");
+    } else if (quantity > product.stock_quantity) {                  // STOCK VALIDATION
+      showMessage("Not enough stock. Only " + product.stock_quantity + " left for " + product.name + ".", "error");
+    } else {
+      const orders = loadData("orders");
+      const items = loadData("order_items");
+      const orderId = nextId(orders);
+
+      // (a) save the order (orders table)
+      orders.push({
+        id: orderId,
+        user_id: user.id,
+        total_amount: product.price * quantity,
+        payment_status: "pending",          // real payment comes in Milestone 3
+        fulfillment_status: "pending",
+        shipping_address: user.address || "Not provided",
+        created_at: new Date().toLocaleString()
+      });
+      // (b) save the ordered product (order_items table)
+      items.push({ id: nextId(items), order_id: orderId, product_id: productId, quantity: quantity, unit_price: product.price });
+
+      // (c) STOCK DEDUCTION: new stock = old stock - ordered quantity
+      product.stock_quantity = product.stock_quantity - quantity;
+
+      saveData("orders", orders);
+      saveData("order_items", items);
+      saveData("products", products);
+
+      showMessage("Order #" + orderId + " placed successfully! Remaining stock: " + product.stock_quantity, "success");
+      showProducts();                       // refresh so the new stock is visible
+    }
+  }
+</script>
+</body></html>
